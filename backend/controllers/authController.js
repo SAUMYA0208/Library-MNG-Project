@@ -62,7 +62,7 @@ export const verifyOTP = catchAsyncErrors(async (req, res, next)=>{
             accountVerified: false,
         }).sort({ createdAt: -1});
 
-        if(!userAllEntries){
+        if(userAllEntries.length === 0){
             return next(new Errorhandler("User not found.", 400));
         }
 
@@ -95,9 +95,10 @@ export const verifyOTP = catchAsyncErrors(async (req, res, next)=>{
 
         // SEND TOKEN WITH COOKIES UPDATED FOR DEPLOYMENT
         sendToken(user, 200, "Account Verified.", res);
-    } catch(error) {
-        return next(new Errorhandler("Internal server error.", 500));
-    }
+    } catch (error) {
+    console.error("VERIFY ERROR:", error);
+    next(error);
+}
 });
 
 // ---------- LOGIN ----------
